@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music forTune ♪</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-logo">🎵 Music <span class="gold">for</span>Tune</div>
+    <div class="header-sub">Рандомайзер музыкальных треков</div>
+  </header>
+
+  <!-- ── Main layout ─────────────────────────────────────────────────────── -->
+  <main class="app-main">
+
+    <!-- Left: wheel + result -->
+    <section class="wheel-section">
+      <div class="canvas-wrapper">
+        <canvas id="wheel-canvas"></canvas>
+      </div>
+      <div class="result-container" id="result-container">
+        <div id="result-label" class="result-label"></div>
+      </div>
+      <div id="yt-panel" class="yt-panel is-hidden" aria-hidden="true">
+        <div id="yt-player-el" class="yt-player-inner"></div>
+      </div>
+    </section>
+
+    <!-- Right: controls -->
+    <aside class="controls-panel">
+
+      <!-- Add song ─────────────────────────────────────────── -->
+      <div class="card">
+        <div class="card-title">Добавить песню</div>
+
+        <div class="input-labels">
+          <span>Название</span>
+          <span>URL&thinsp;(YouTube или прямая ссылка)</span>
+        </div>
+        <div class="input-row">
+          <input id="inp-name" type="text"
+                 placeholder="Название песни"
+                 autocomplete="off" spellcheck="false" />
+          <input id="inp-url" type="text"
+                 placeholder="https://youtube.com/watch?v=…"
+                 autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="playback-default" title="Как воспроизводить ссылку для новых позиций">
+          <span class="playback-default-label">Новые песни:</span>
+          <label class="playback-radio">
+            <input type="radio" name="def-playback" id="def-playback-download" value="download" checked />
+            Скачивание
+          </label>
+          <label class="playback-radio">
+            <input type="radio" name="def-playback" id="def-playback-embed" value="embed" />
+            Встраиваемый YouTube
+          </label>
+        </div>
+        <button id="btn-add" class="btn btn-add">＋&nbsp;Добавить</button>
+      </div>
+
+      <!-- Song list ────────────────────────────────────────── -->
+      <div class="card card-list">
+        <div class="card-title">
+          Список песен
+          <span id="song-count" class="badge">0</span>
+        </div>
+        <div id="song-list" class="song-list">
+          <div class="empty-hint">Список пуст</div>
+        </div>
+      </div>
+
+      <!-- Preload ──────────────────────────────────────────── -->
+      <div class="card" id="card-preload">
+        <div class="card-title">
+          Предзагрузка аудио
+          <span id="preload-badge" class="badge badge--grey" style="display:none">0 / 0</span>
+        </div>
+        <p class="hint-text hint-text--tight">Скачиваются только позиции с режимом «Скачивание».</p>
+        <button id="btn-preload" class="btn btn-preload" disabled>
+          &#8595;&nbsp;Скачать все песни
+        </button>
+        <div id="preload-progress" class="preload-progress" style="display:none">
+          <div class="prog-track">
+            <div id="prog-fill" class="prog-fill" style="width:0%"></div>
+          </div>
+          <div id="prog-summary" class="prog-summary"></div>
+          <div id="prog-items"   class="prog-items"></div>
+        </div>
+      </div>
+
+      <!-- Settings ─────────────────────────────────────────── -->
+      <div class="card">
+        <div class="card-title">Параметры спиннера</div>
+        <div class="setting-row">
+          <label for="inp-out-count">Количество выходных песен:</label>
+          <input id="inp-out-count" type="number" min="1" max="20" value="1"
+                 class="count-input" />
+        </div>
+        <p id="out-hint" class="hint-text">Колесо прокрутится 1 раз</p>
+      </div>
+
+      <!-- Status -->
+      <div id="status-label" class="status-label"></div>
+
+      <!-- Start ────────────────────────────────────────────── -->
+      <button id="btn-start" class="btn btn-start" disabled>▶&nbsp;СТАРТ</button>
+
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
